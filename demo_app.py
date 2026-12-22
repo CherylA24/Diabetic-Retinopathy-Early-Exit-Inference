@@ -1,15 +1,5 @@
 """
 Live demo: confidence-calibrated early exit for 5-class DR grading.
-
-Run from the project folder (the one that contains runs/):
-    pip install gradio
-    python demo_app.py
-A page opens in your browser (http://127.0.0.1:7860). Everything runs locally on the CPU.
-
-What it shows for one fundus image:
-  * the predicted ICDR grade and the confidence at the exit head
-  * the path taken: exited early, or continued through the full network
-  * CPU time of the early-exit model vs the same backbone without exit, and the MACs used
 """
 
 import os
