@@ -1,0 +1,60 @@
+# ---------- Raw and preprocessed data (PhysioNet credentialed data) ----------
+data/
+dataset/
+datasets/
+*BRSET*/
+*brset*/
+cache/
+*cache*/
+labels_*.csv
+*splits*.csv
+*split*.csv
+
+# All photo formats (fundus images). Plots are PNG and are re-allowed below.
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.tif
+*.tiff
+*.bmp
+
+# PNGs: ignored everywhere except the plots inside runs/
+*.png
+!runs/**/
+!runs/**/*.png
+
+# ---------- Per-image / per-patient outputs inside runs/ ----------
+# (they contain patient IDs, file paths or show fundus images)
+runs/**/*predictions*.csv
+runs/**/e0_split_test.csv
+runs/**/premature_severe_exits*.png
+runs/figures/samples/
+
+# ---------- Large checkpoints ----------
+runs/teacher_convnext_t/*.pt
+runs/bl_resnet50/*.pt
+
+# ---------- Python / Jupyter ----------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+.cursor/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Gradio ----------
+.gradio/
+flagged/
+
+*.pptx
