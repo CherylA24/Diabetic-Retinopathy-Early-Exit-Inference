@@ -1,9 +1,4 @@
-# %% [markdown]
-# ## Figures for documentation (computed from the saved runs, not typed-in numbers)
-# Run after the E1 definition cells (needs tr, va, te, metrics, decode_logits, sigmoid).
-# Every figure is saved to runs/figures/.
 
-# %%
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -30,10 +25,9 @@ def grouped_bars(ax, groups, series, colors, fmt="{:.3f}", width=0.8):
         bar_labels(ax, bars, fmt)
     ax.set_xticks(x); ax.set_xticklabels(groups)
 
-# %% [markdown]
+
 # ### Figure 1: patient-level split and class balance
 
-# %%
 pkey = lambda d: (d["dataset"].astype(str) + "::" + d["patient"].astype(str))
 p_tr, p_va, p_te = set(pkey(tr)), set(pkey(va)), set(pkey(te))
 print("Patients shared train/val:", len(p_tr & p_va), "| train/test:", len(p_tr & p_te),
@@ -73,10 +67,8 @@ ax.set_ylim(-12, 100); ax.set_ylabel("Share of training images (%)")
 ax.set_title("(b) Class balance in training"); ax.legend(frameon=False)
 plt.tight_layout(); plt.savefig(FIG_DIR / "fig1_split_and_balance.png", dpi=200, bbox_inches="tight"); plt.show()
 
-# %% [markdown]
 # ### Figure 2: E0 leakage diagnostic
 
-# %%
 e0_split = pd.read_csv("runs/e0_image_split/e0_split_test.csv")
 e0_pred = decode_logits(np.load("runs/e0_image_split/test_logits.npy"))
 y0 = e0_split["label"].to_numpy(); leaked = e0_split["leaked"].to_numpy().astype(bool)
@@ -99,10 +91,8 @@ ax.set_title(f"E0 leakage diagnostic: {leaked.mean():.1%} of E0 test images have
 ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.15))
 plt.tight_layout(); plt.savefig(FIG_DIR / "fig2_e0_leakage.png", dpi=200, bbox_inches="tight"); plt.show()
 
-# %% [markdown]
 # ### Figure 3: how often the exit triggers, per camera (test set)
 
-# %%
 ee_runs = {"E3a frozen": "runs/e3", "E3b joint": "runs/e3b_joint",
            "E4 joint + KD": "runs/e4", "E5 EfficientNet-B0": "runs/e5_effb0_joint"}
 rates = {"BRSET (tabletop)": [], "mBRSET (handheld)": []}
@@ -122,10 +112,8 @@ ax.set_title("The exit rarely triggers on handheld images")
 ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.1))
 plt.tight_layout(); plt.savefig(FIG_DIR / "fig3_exit_rate_by_camera.png", dpi=200, bbox_inches="tight"); plt.show()
 
-# %% [markdown]
 # ### Figure 4: effect of knowledge distillation (test set)
 
-# %%
 kd_runs = {"E1 MobileNetV3-L": "runs/e1", "E2 = E1 + KD": "runs/e2", "Teacher ConvNeXt-T": "runs/teacher_convnext_t"}
 km = {n: metrics(y1, decode_logits(np.load(Path(p) / "test_logits.npy"))) for n, p in kd_runs.items()}
 cols = {"QWK": "qwk", "Macro-F1": "macro_f1", "Grade 1 recall": "recall_1", "Any-DR sensitivity": "sens_any"}
